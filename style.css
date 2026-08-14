@@ -1,0 +1,441 @@
+/* ========== 全局重置与深色主题变量 ========== */
+:root {
+    --bg: #0f1115;
+    --bg-card: #1a1d24;
+    --bg-hover: #242833;
+    --border: #2b303b;
+    --text: #e8eaf0;
+    --text-dim: #8a92a3;
+    --accent: #6c8cff;
+    --accent-dark: #5471d6;
+    --danger: #ff5f6b;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overscroll-behavior-y: none;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========== 顶部标题栏 ========== */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(env(safe-area-inset-top) + 14px) 18px 12px;
+    background: rgba(15, 17, 21, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.app-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.add-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(108, 140, 255, 0.4);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.add-btn:active {
+    transform: scale(0.92);
+    background: var(--accent-dark);
+}
+
+/* ========== 搜索框 ========== */
+.search-bar {
+    padding: 12px 18px 4px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent);
+}
+
+.search-bar input::placeholder {
+    color: var(--text-dim);
+}
+
+/* ========== 笔记列表 ========== */
+.notes-wrap {
+    padding: 10px 18px calc(env(safe-area-inset-bottom) + 100px);
+}
+
+.notes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.note-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    animation: fadeIn 0.25s ease;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.note-item:active {
+    transform: scale(0.985);
+    background: var(--bg-hover);
+}
+
+.note-item .note-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.note-item .note-preview {
+    font-size: 13px;
+    color: var(--text-dim);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 8px;
+    word-break: break-all;
+}
+
+.note-item .note-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.note-item .note-del {
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.note-item .note-del:active {
+    color: var(--danger);
+    background: rgba(255, 95, 107, 0.12);
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-dim);
+}
+
+.empty-icon {
+    font-size: 56px;
+    margin-bottom: 14px;
+    opacity: 0.6;
+}
+
+.empty-state p {
+    font-size: 15px;
+}
+
+.empty-tip {
+    font-size: 13px;
+    margin-top: 6px;
+    opacity: 0.7;
+}
+
+/* ========== 编辑面板 ========== */
+.editor-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: flex-end;
+    animation: maskIn 0.2s ease;
+}
+
+.editor-panel {
+    width: 100%;
+    background: var(--bg-card);
+    border-radius: 20px 20px 0 0;
+    padding: 16px 18px calc(env(safe-area-inset-bottom) + 16px);
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+    animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editor-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.editor-head input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+}
+
+.editor-head input:focus {
+    border-color: var(--accent);
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--text-dim);
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.icon-btn:active {
+    background: var(--bg-hover);
+}
+
+.editor-panel textarea {
+    flex: 1;
+    min-height: 220px;
+    resize: none;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    font-family: inherit;
+    line-height: 1.6;
+    padding: 12px;
+    outline: none;
+}
+
+.editor-panel textarea:focus {
+    border-color: var(--accent);
+}
+
+.editor-panel textarea::placeholder {
+    color: var(--text-dim);
+}
+
+.editor-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.save-hint {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.editor-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ========== 按钮 ========== */
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(108, 140, 255, 0.35);
+}
+
+.btn-danger {
+    background: rgba(255, 95, 107, 0.15);
+    color: var(--danger);
+}
+
+.btn-ghost {
+    background: var(--bg);
+    color: var(--text-dim);
+}
+
+/* ========== 删除确认弹窗 ========== */
+.confirm-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 28px;
+    animation: maskIn 0.2s ease;
+}
+
+.confirm-box {
+    width: 100%;
+    max-width: 300px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 20px 18px;
+    text-align: center;
+    animation: popIn 0.22s ease;
+}
+
+.confirm-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.confirm-text {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 18px;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.confirm-actions .btn {
+    flex: 1;
+}
+
+/* ========== 轻提示 ========== */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom) + 90px);
+    transform: translateX(-50%);
+    background: rgba(232, 234, 240, 0.95);
+    color: #17181c;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 20px;
+    z-index: 40;
+    white-space: nowrap;
+    animation: toastIn 0.25s ease;
+    box-shadow: var(--shadow);
+}
+
+/* ========== 动画 ========== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes maskIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ========== 桌面端适配（宽屏时居中限宽） ========== */
+@media (min-width: 720px) {
+    .app-header,
+    .search-bar,
+    .notes-wrap {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .editor-panel {
+        max-width: 700px;
+        margin: 0 auto;
+        border-radius: 20px;
+    }
+
+    .editor-mask {
+        align-items: center;
+        padding: 0 18px;
+    }
+}
